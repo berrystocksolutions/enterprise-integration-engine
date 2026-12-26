@@ -1,0 +1,33 @@
+version: 0.1.0
+name: itsm-approval-example
+displayName: ITSM approval policy example
+createdAt: "2026-12-26T10:45:50Z"
+description: Local OPA example for tenant-scoped ITSM authorization; not a production integration.
+category: security
+license: MIT
+homeURL: https://github.com/berkeleyo/enterprise-integration-engine
+provider:
+  name: Berrystock Solutions
+keywords:
+  - opa
+  - rego
+  - authorization
+  - security
+  - itsm
+links:
+  - name: Source and security guidance
+    url: https://github.com/berkeleyo/enterprise-integration-engine/tree/main/examples/authorization
+install: |
+  Install the OPA CLI, then run the offline tests:
+
+  ```sh
+  git clone https://github.com/berkeleyo/enterprise-integration-engine.git
+  cd enterprise-integration-engine
+  git checkout 9230734d82ddae58db9ea22f391d64e210f00f9e
+  opa test examples/authorization -v
+  ```
+
+  This is a local example using synthetic input. See the README for security
+  limitations; it does not verify identities or approvals.
+ignore:
+  - "*_test.rego"
