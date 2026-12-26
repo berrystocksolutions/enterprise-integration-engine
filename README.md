@@ -162,6 +162,8 @@ For local, privacy-conscious workflow tracing, see
 [OpenTelemetry demonstration](examples/observability/README.md).
 For synthetic diagnostics using a local Ollama model, see
 [local inference demonstration](examples/local_inference/README.md).
+For a synthetic LangGraph and PydanticAI orchestration example, see
+[agent frameworks demonstration](examples/agent_frameworks/README.md).
 
 ## Live interoperability demonstration
 
