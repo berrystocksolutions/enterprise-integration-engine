@@ -5,7 +5,7 @@ createdAt: "2026-12-26T10:45:50Z"
 description: Local OPA example for tenant-scoped ITSM authorization; not a production integration.
 category: security
 license: MIT
-homeURL: https://github.com/berkeleyo/enterprise-integration-engine
+homeURL: https://github.com/berrystocksolutions/enterprise-integration-engine
 provider:
   name: Berrystock Solutions
 keywords:
@@ -16,12 +16,12 @@ keywords:
   - itsm
 links:
   - name: Source and security guidance
-    url: https://github.com/berkeleyo/enterprise-integration-engine/tree/main/examples/authorization
+    url: https://github.com/berrystocksolutions/enterprise-integration-engine/tree/main/examples/authorization
 install: |
   Install the OPA CLI, then run the offline tests:
 
   ```sh
-  git clone https://github.com/berkeleyo/enterprise-integration-engine.git
+  git clone https://github.com/berrystocksolutions/enterprise-integration-engine.git
   cd enterprise-integration-engine
   git checkout 9230734d82ddae58db9ea22f391d64e210f00f9e
   opa test examples/authorization -v
