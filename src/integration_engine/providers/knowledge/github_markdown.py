@@ -36,6 +36,9 @@ class GitHubMarkdownJournalProvider:
             },
         )
 
+    def close(self) -> None:
+        self._client.close()
+
     def get_entry(self, entry_id: str) -> str:
         path = self._entry_path(entry_id)
         payload = self._read_file(path)

@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.2.1] - 2026-12-29
+
+### Added
+- Synthetic cross-cloud change-assurance capability for offline AWS, Azure and Cloudflare drift.
+- MCP discovery and proposal tools with a separate operator approval and execution CLI.
+- Plan-digest approvals, OPA policy evaluation, SQLite audit state, dry-run, rollback and local tracing.
+- Packaged policy and offline fixtures for wheel and clean-install execution.
+
+### Changed
+- Policy evaluation now evaluates an immutable temporary snapshot of the exact policy bytes used for the revision digest.
+- Synthetic test fixtures and HTTP provider cleanup no longer leave SQLite or test resources open.
+
+### Security
+- Working-tree and Git-history Gitleaks scans are clean.
+- The 135M Ollama model is not tool-calling capable and remains unsuitable for MCP interoperability validation.
+- The implementation remains synthetic-only; no live provider write or customer infrastructure change is included.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added

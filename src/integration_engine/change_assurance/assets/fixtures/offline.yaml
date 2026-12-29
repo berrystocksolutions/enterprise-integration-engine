@@ -1,0 +1,6 @@
+version: 1
+mode: offline
+providers:
+  aws: {fixture: aws.yaml}
+  azure: {fixture: azure.yaml}
+  cloudflare: {fixture: cloudflare.yaml}

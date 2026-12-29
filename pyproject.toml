@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "enterprise-integration-engine"
-version = "0.2.0"
+version = "0.2.1"
 description = "Vendor-neutral enterprise integration and workflow orchestration platform with MCP support"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,6 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "berkeleyo" }]
 dependencies = [
   "mcp>=1.13.0,<2",
+  "multi-vendor-infrastructure-automation @ git+https://github.com/berkeleyo/multi-vendor-infrastructure-automation.git@465e214f6b1ddf4681753ae9b6eee80bf3772844",
   "pydantic>=2.10,<3",
   "httpx>=0.28,<1",
   "azure-identity>=1.20,<2",
@@ -45,9 +46,14 @@ dev = [
 
 [project.scripts]
 enterprise-integration-engine = "integration_engine.mcp_server.server:main"
+change-assurance = "integration_engine.change_assurance.cli:main"
+change-assurance-mcp = "integration_engine.change_assurance.mcp_server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/integration_engine"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.ruff]
 line-length = 100
@@ -73,6 +79,13 @@ module = ["rpds", "rpds.*"]
 follow_imports = "skip"
 follow_imports_for_stubs = true
 
+[[tool.mypy.overrides]]
+module = ["mvia", "mvia.*"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 addopts = "--strict-markers --cov=integration_engine --cov-report=term-missing --cov-fail-under=80"
 testpaths = ["tests"]
+filterwarnings = [
+  "ignore:Using `httpx` with `starlette\\.testclient` is deprecated.*",
+]

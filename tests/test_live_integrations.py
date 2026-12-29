@@ -31,6 +31,10 @@ class _FakeResponse:
 class _FakeGitHubClient:
     def __init__(self) -> None:
         self.put_calls: list[tuple[str, dict[str, object]]] = []
+        self.closed = False
+
+    def close(self) -> None:
+        self.closed = True
 
     def get(self, url: str, params: dict[str, str] | None = None) -> _FakeResponse:
         _ = params
@@ -75,15 +79,18 @@ def test_github_markdown_provider_roundtrip() -> None:
     )
     fake_client = _FakeGitHubClient()
     provider._client = cast(Any, fake_client)
+    try:
+        content = provider.get_entry("entry-1")
+        assert "hello journal" in content
 
-    content = provider.get_entry("entry-1")
-    assert "hello journal" in content
-
-    provider.update_entry("entry-1", "updated journal")
-    assert fake_client.put_calls
-    put_path, payload = fake_client.put_calls[0]
-    assert "entry-1.md" in put_path
-    assert payload.get("message") == "update journal entry-1"
+        provider.update_entry("entry-1", "updated journal")
+        assert fake_client.put_calls
+        put_path, payload = fake_client.put_calls[0]
+        assert "entry-1.md" in put_path
+        assert payload.get("message") == "update journal entry-1"
+    finally:
+        provider.close()
+    assert fake_client.closed
 
 
 def test_github_markdown_provider_write_requires_enablement() -> None:

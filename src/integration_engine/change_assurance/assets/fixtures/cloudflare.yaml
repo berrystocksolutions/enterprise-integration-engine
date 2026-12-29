@@ -1,0 +1,9 @@
+schema_version: 1
+resources:
+  - provider: cloudflare
+    kind: zone
+    id: zone-synthetic-001
+    name: assurance-demo.invalid
+    attributes:
+      status: active
+      waf_mode: log

@@ -19,6 +19,11 @@
 - Outbound HTTP targets are SSRF-checked and allowlist constrained.
 - Secrets are never logged in plaintext.
 - Correlation IDs and idempotency keys are mandatory for workflow execution.
+- Synthetic change assurance rejects non-offline MVIA configuration and uses a separate
+  operator-only CLI; its MCP tools can inspect and propose but cannot approve or execute.
+- OPA policy evaluation fails closed when the executable, policy, or decision is unavailable.
+- Approval is bound to the exact plan digest and expires after 15 minutes.
+- The SQLite audit trail is local demo evidence, not tamper-evident or production retention.
 
 ## Credential handling
 

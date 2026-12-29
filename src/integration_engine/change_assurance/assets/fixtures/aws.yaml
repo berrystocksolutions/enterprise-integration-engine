@@ -1,0 +1,11 @@
+schema_version: 1
+resources:
+  - provider: aws
+    kind: vpc
+    id: vpc-synthetic-001
+    name: assurance-demo-vpc
+    location: eu-west-2
+    attributes:
+      cidr: 192.0.2.0/24
+      flow_logs_enabled: false
+      state: available

@@ -1,0 +1,26 @@
+schema_version: 1
+resources:
+  - provider: aws
+    kind: vpc
+    id: vpc-synthetic-001
+    name: assurance-demo-vpc
+    location: eu-west-2
+    attributes:
+      cidr: 192.0.2.0/24
+      flow_logs_enabled: true
+      state: available
+  - provider: azure
+    kind: virtual_network
+    id: /subscriptions/synthetic/resourceGroups/rg-demo/providers/Microsoft.Network/virtualNetworks/vnet-demo
+    name: assurance-demo-vnet
+    location: uksouth
+    attributes:
+      address_prefixes: [198.51.100.0/24]
+      diagnostic_logs_enabled: true
+  - provider: cloudflare
+    kind: zone
+    id: zone-synthetic-001
+    name: assurance-demo.invalid
+    attributes:
+      status: active
+      waf_mode: block

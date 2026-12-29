@@ -8,10 +8,10 @@ This project is not a chatbot. It provides governed enterprise integration capab
 
 ## Release status
 
-- Version target: `v0.2.0`
+- Release candidate: `v0.2.1`
 - Support level: engineering reference implementation
 - Production claim: not production-certified
-- Repository status: stable `v0.2.0` reference baseline
+- Repository status: `v0.2.1` release candidate
 
 ## Verified vs simulated behavior
 
@@ -76,6 +76,89 @@ GitHub Actions enforces:
   - Correlation IDs and idempotency keys
   - Approval gate before external writes
   - Evidence model and full audit events
+- Synthetic change assurance:
+  - Offline MVIA discovery and drift for Cloudflare, AWS, and Azure fixtures
+  - Agent-only MCP discovery/proposal tools; no model-facing approval or execution tool
+  - Distinct operator credential, plan-digest-bound approval, and fail-closed OPA policy
+  - SQLite-backed synthetic state, proposal, approval, execution, rollback, and audit records
+  - Dry-run, idempotent execution, transaction rollback, and post-change drift verification
+  - Optional local OpenTelemetry spans correlated with audit records
+
+## Synthetic change-assurance demonstration
+
+This capability runs only against the packaged offline synthetic fixtures.
+Its provider mode is checked at startup;
+the MCP surface cannot select live providers. The MCP client can inspect and
+propose, while a separately authenticated operator uses the local CLI to decide,
+dry-run, execute, or roll back. The demonstration client is deterministic and
+does not claim to perform model inference. Connect an approved MCP-capable model
+host when AI-assisted analysis is needed; its proposal remains untrusted input.
+
+The demo requires the free Open Policy Agent CLI (`opa`). Install the repository
+dependencies and optional local tracing SDK:
+
+```bash
+brew install opa
+python3 -m venv .venv
+.venv/bin/pip install -e '.[dev,observability-demo]'
+```
+
+Run the end-to-end synthetic demonstration:
+
+```bash
+.venv/bin/python scripts/change_assurance_demo.py --approve-synthetic --rollback-synthetic
+```
+
+The explicit flags approve and roll back only the temporary synthetic fixture
+plan. The demo uses a temporary SQLite database and random in-process
+credentials; it does not contact cloud APIs, write customer infrastructure,
+export telemetry, or retain state after exit. For a persistent local run, set
+`CHANGE_ASSURANCE_DB`, `CHANGE_ASSURANCE_CONFIG`,
+`CHANGE_ASSURANCE_DESIRED`, and `CHANGE_ASSURANCE_POLICY`; use separate
+`CHANGE_ASSURANCE_AGENT_TOKEN` and `CHANGE_ASSURANCE_OPERATOR_TOKEN` values.
+Never pass operator credentials to the MCP host.
+
+The agent-side server exposes only `inspect_infrastructure` and
+`propose_remediation`. Configure a fresh 32+ character token in the MCP host's
+server environment; the tool calls do not carry credentials:
+
+```bash
+export CHANGE_ASSURANCE_AGENT_TOKEN="$(.venv/bin/python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+.venv/bin/change-assurance-mcp
+```
+
+Operator actions are out-of-band from the model-facing MCP tool surface:
+
+```bash
+export CHANGE_ASSURANCE_OPERATOR_TOKEN="$(.venv/bin/python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+PLAN_ID="copy-the-plan-id-from-the-MCP-proposal"
+PLAN_DIGEST="copy-the-digest-from-the-MCP-proposal"
+.venv/bin/change-assurance decide "$PLAN_ID" --decision approve --reason "Reviewed synthetic plan"
+.venv/bin/change-assurance dry-run "$PLAN_ID"
+.venv/bin/change-assurance execute "$PLAN_ID"
+.venv/bin/change-assurance rollback "$PLAN_ID" --confirm-digest "$PLAN_DIGEST"
+```
+
+Keep the operator token in a separate trusted process environment and do not
+put it in MCP client configuration.
+
+The initial paid-pilot concept is a fixed-scope validation in one customer-owned
+non-production environment: normalize agreed resources across up to three
+providers, detect drift, generate policy-checked proposals, capture human
+approval, dry-run, validate one synthetic or customer-approved test change,
+exercise rollback, and deliver correlated audit/tracing evidence. Acceptance
+measures include complete inventory of the agreed scope, fail-closed
+unauthorized and stale-plan tests, exactly-once duplicate handling, verified
+post-change state, and exact baseline restoration after rollback. Pricing,
+schedule, production access, and contractual terms are not approved.
+
+This is an experimental reference capability, not production-ready or a
+certified control. Production blockers include enterprise identity and
+revocation, tenant isolation, independent policy administration, durable
+concurrent execution locks, tamper-evident audit retention, provider-specific
+change validation, deployment controls, production-grade rollback semantics,
+security review, and customer acceptance. Synthetic SQLite transactions do not
+provide atomicity or rollback guarantees for real multi-cloud APIs.
 
 ## Security model
 

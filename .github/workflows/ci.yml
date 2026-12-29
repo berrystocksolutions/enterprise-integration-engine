@@ -23,8 +23,16 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install -e '.[dev]'
+          pip install -e '.[dev,observability-demo]'
           pip install pip-audit
+      - name: Install OPA
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL "https://github.com/open-policy-agent/opa/releases/download/v1.23.3/opa_linux_amd64_static" -o "$HOME/.local/bin/opa"
+          echo "eb9f15fa31dcef64b0becae753dbd3e27ec6fe7641748614d4ea7903af50bd1c  $HOME/.local/bin/opa" | sha256sum --check
+          chmod 0755 "$HOME/.local/bin/opa"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          opa version
       - name: Dependency audit
         run: python -m pip_audit
       - name: Ruff
@@ -33,6 +41,8 @@ jobs:
         run: mypy src tests scripts
       - name: Pytest
         run: pytest
+      - name: Change-assurance policy tests
+        run: opa test src/integration_engine/change_assurance/assets/policy.rego tests/change_assurance/policy_test.rego
       - name: Install gitleaks
         run: |
           GITLEAKS_VERSION=8.30.1
@@ -49,3 +59,5 @@ jobs:
         run: gitleaks git . --redact
       - name: MCP end-to-end demo
         run: python scripts/mcp_e2e_demo.py
+      - name: Synthetic change-assurance demo
+        run: python scripts/change_assurance_demo.py --approve-synthetic --rollback-synthetic
