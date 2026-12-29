@@ -2,7 +2,9 @@
 
 This demonstration uses the existing simulated cloud provider and sends its
 fixed synthetic diagnostics to Ollama on `127.0.0.1`. It uses
-[Ollama's local generate API](https://docs.ollama.com/api/generate) and
+[Ollama's local generate API](https://docs.ollama.com/api/generate),
+its [OpenAI-compatible chat completions endpoint](https://docs.ollama.com/api/openai-compatibility),
+and
 `smollm2:135m`, an [Apache-2.0 licensed 271 MB model](https://ollama.com/library/smollm2:135m).
 It does not use a cloud model or submit customer data.
 

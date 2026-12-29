@@ -41,6 +41,8 @@ jobs:
         run: mypy src tests scripts
       - name: Pytest
         run: pytest
+      - name: Local inference interoperability tests
+        run: python -m pytest -o addopts='' examples/local_inference/test_local_inference.py
       - name: Change-assurance policy tests
         run: opa test src/integration_engine/change_assurance/assets/policy.rego tests/change_assurance/policy_test.rego
       - name: Install gitleaks
