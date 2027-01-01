@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.2.2] - 2027-01-01
+
+### Changed
+- Replaced the direct Git dependency with the public PyPI MVIA package dependency so the wheel and source distribution meet PyPI metadata rules.
+- Preserved the approved synthetic change-assurance and MCP boundaries.
+
 ## [0.2.1] - 2026-12-29
 
 ### Added

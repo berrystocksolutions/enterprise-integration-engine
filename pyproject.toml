@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "enterprise-integration-engine"
-version = "0.2.1"
+version = "0.2.2"
 description = "Vendor-neutral enterprise integration and workflow orchestration platform with MCP support"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,7 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "berkeleyo" }]
 dependencies = [
   "mcp>=1.13.0,<2",
-  "multi-vendor-infrastructure-automation @ git+https://github.com/berkeleyo/multi-vendor-infrastructure-automation.git@465e214f6b1ddf4681753ae9b6eee80bf3772844",
+  "multi-vendor-infrastructure-automation>=0.1.0,<0.2",
   "pydantic>=2.10,<3",
   "httpx>=0.28,<1",
   "azure-identity>=1.20,<2",
