@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.2.4] - 2027-01-01
+
+### Distribution
+- Added MCP Registry package ownership metadata to the public package README.
+
 ## [0.2.3] - 2027-01-01
 
 ### Fixed
