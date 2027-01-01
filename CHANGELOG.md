@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.2.3] - 2027-01-01
+
+### Fixed
+- Replaced the unavailable MVIA application wrapper import with the public 0.1.0 discovery service API.
+- Added a verified public-index clean-install compatibility check.
+
 ## [0.2.2] - 2027-01-01
 
 ### Changed

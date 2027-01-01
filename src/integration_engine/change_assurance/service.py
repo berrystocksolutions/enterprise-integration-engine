@@ -8,9 +8,9 @@ from contextlib import nullcontext
 from pathlib import Path
 from typing import Any, Literal
 
-from mvia.application import ApplicationService as MviaApplicationService
 from mvia.drift import compare
 from mvia.models import Inventory, load_config, load_inventory
+from mvia.service import discover as mvia_discover
 from pydantic import ValidationError
 
 from integration_engine.change_assurance.errors import (
@@ -79,7 +79,7 @@ class ChangeAssuranceService:
         if config.mode != "offline":
             raise ValueError("change assurance refuses non-offline MVIA configurations")
         self._desired = load_inventory(desired_path)
-        seed = MviaApplicationService().discover(config_path)
+        seed = mvia_discover(config, config_dir=config_path.parent)
         self._store = SQLiteChangeStore(database_path)
         self._store.initialize_inventory(seed)
         self._policy = OpaPolicyEvaluator(policy_path, executable=opa_executable)
