@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.berrystocksolutions/enterprise-integration-engine",
+  "name": "io.github.berkeleyo/enterprise-integration-engine",
   "description": "Governed MCP server for enterprise integration and infrastructure change assurance.",
   "title": "Enterprise Integration Engine",
   "websiteUrl": "https://github.com/berrystocksolutions/enterprise-integration-engine",
@@ -8,13 +8,13 @@
     "url": "https://github.com/berrystocksolutions/enterprise-integration-engine",
     "source": "github"
   },
-  "version": "0.2.4",
+  "version": "0.2.5",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "enterprise-integration-engine",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

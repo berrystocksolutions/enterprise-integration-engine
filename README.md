@@ -1,6 +1,6 @@
 # Enterprise Integration Engine
 
-<!-- mcp-name: io.github.berrystocksolutions/enterprise-integration-engine -->
+<!-- mcp-name: io.github.berkeleyo/enterprise-integration-engine -->
 
 A production-oriented, vendor-neutral integration and workflow orchestration platform for connecting engineering knowledge systems, multi-cloud infrastructure, and enterprise IT service management workflows.
 

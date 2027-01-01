@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.2.5] - 2027-01-01
+
+### Distribution
+- Targeted MCP Registry publication to the authenticated `io.github.berkeleyo` personal namespace.
+
 ## [0.2.4] - 2027-01-01
 
 ### Distribution
